@@ -1,0 +1,15 @@
+[Unit]
+Description=Fix Havit Fuxi-H3 hardware PCM volume
+Documentation=file:/usr/share/doc/havit-fuxi-h3-linux/README.md
+After=sysinit.target sound.target
+Wants=sound.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/fix-fuxi-h3.sh
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
